@@ -9,7 +9,7 @@ causal physics simulation (Qiskit Aer), predictive machine learning
 (PyTorch), and calibrated decision theory into a single, closed-loop,
 extensively tested platform.
 
-**506 tests passing.** Full development history (80 chronological
+**531 tests passing.** Full development history (85 chronological
 addenda — every bug found, every negative result, every honest
 limitation) lives in [`docs/history.md`](docs/history.md).
 
@@ -207,11 +207,16 @@ files' actual contents was judged higher-risk than benefit for this
 project's current maturity, and the package boundary is the part that
 matters for consumers. This wasn't left untested: a real migration of
 one low-risk module was attempted and hit a genuine circular-import bug
-(`quantum_twin/__init__.py` eagerly imports every subpackage, so
+(`quantum_twin/__init__.py` eagerly imported every subpackage, so
 migrating any module reachable from a shim that imports back to that
-same module cycles) — reverted cleanly, with the exact structural cause
-and a concrete fix for future attempts documented in `docs/history.md`'s
-sixty-third addendum.
+same module cycled) — reverted cleanly, with the exact structural cause
+identified in `docs/history.md`'s sixty-third addendum. **That fix was
+then implemented and verified**: `quantum_twin/__init__.py` now lazily
+loads each subpackage (PEP 562) only when actually accessed, and the
+EXACT reverted migration (`QuantumMemory`) was re-attempted and now
+succeeds cleanly — both import paths resolve to the identical class,
+the original cycle-triggering consumer (`environment.py`) imports
+without error, and all dependent tests pass unchanged (eighty-fifth addendum).
 
 ## 6. ML models
 
@@ -285,7 +290,13 @@ Five controllers compared on equal footing throughout: **Blind**
 **Three-state** (HALT/WAIT/PURIFY, calibrated-uncertainty-aware) and a
 **Risk-aware** controller (`a* = argmin E[C_QPU + C_latency + C_energy +
 C_fidelity + C_failure]`) built on real energy and purification-success
-cost models.
+cost models. A `PolicyEngine` formalizes this as the mathematically
+equivalent `a* = argmax E[U(a|s)]` over an explicit state (telemetry,
+predicted fidelity, uncertainty, memory state, repeater state) and
+action space — adding **SWAP** as a genuine fourth action beyond
+HALT/WAIT/PURIFY, connected to real two-hop swap physics: verified to
+win with positive utility when both pairs are genuinely good, and to
+correctly vanish from the action space entirely when no partner pair exists.
 
 - **The risk-aware controller's robustness is dramatically asymmetric**
   — extremely stable against perturbations pushing further toward
@@ -331,6 +342,16 @@ cost models.
   numerically *identical* to `Blind`'s in this run — an independent
   reconfirmation, via an entirely different code path, of this project's
   long-documented single-head-model collapse failure mode.
+- **A formal C_NISQ metric (quantum resources consumed per useful pair)
+  reveals a genuinely surprising, non-obvious ranking**: DualHead wins
+  clearly on operations-based efficiency (2.22 vs. ~3.2 purification
+  attempts per useful pair among real controllers) but is *not*
+  automatically best on energy-based efficiency, where Blind/RiskAware/
+  Predictive rank marginally ahead — traced to a real, previously
+  -implicit assumption (every controller, including Blind, is charged a
+  uniform per-round inference cost, even though Blind by definition
+  needs no model at all). Exactly the kind of result that confirms a
+  metric wasn't gerrymandered to favor any one controller.
 - **Energy accounting is honest, not force-fit**: under this project's
   documented default estimates, predictive control's classical
   inference cost is *not quite* energy-justified even at DualHead's
@@ -427,6 +448,18 @@ cost models.
   data, which would have silently defeated the zero-shot evaluation) was
   caught by comparing against this project's own established
   domain-shift methodology before running the experiment, not after.
+- **Reverse-direction generalization asymmetry is real — but a specific
+  single-seed claim about it was retracted after 10-seed validation**:
+  an initial single-seed run suggested training on the higher-drift
+  -amplitude regime and testing on the default regime *beats* the
+  default regime's own diagonal — that specific claim did **not** hold
+  up (95% CI [-0.019, +0.014] crosses zero, p=0.716) and is retracted
+  explicitly. What DOES survive at 10 seeds: genuine, statistically
+  significant directional asymmetry exists for both the drift-amplitude
+  shift (p=0.003, Cohen's d=1.29) and the correlation-time shift
+  (p=0.031, d=0.81) — domain generalization performance really does
+  depend on which direction you train/test in, though not in the
+  specific direction or relative magnitude the single-seed run implied.
 
 ## 11. Statistical validation
 
@@ -543,7 +576,7 @@ that doesn't exist.
 
 ```bash
 pip install -r requirements.txt
-pytest                    # full suite, 506 tests
+pytest                    # full suite, 531 tests
 pytest -m unit -q         # fast subset only
 python run_closed_loop_demo.py --config config.yaml
 python run_master_report.py --config config.yaml   # consolidates outputs/*.csv into outputs/master_report/
@@ -580,5 +613,5 @@ Apache License 2.0 — see [`LICENSE`](LICENSE).
 ---
 
 **For the complete, unabridged development history** — every one of the
-80 addenda, every bug found and fixed with its full investigation, every
+85 addenda, every bug found and fixed with its full investigation, every
 honestly-reported negative result — see [`docs/history.md`](docs/history.md).

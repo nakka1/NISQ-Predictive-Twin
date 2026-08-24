@@ -69,6 +69,7 @@ _SLOW_FILES = {
     "test_wdm_vs_privileged_dualhead.py", "test_wdm_vs_privileged_multiseed.py",
     "test_lag_analysis_dualhead.py", "test_causal_analysis.py", "test_causal_chain.py",
     "test_closed_loop_multihop.py", "test_robust_training.py", "test_edge_ai_benchmark.py",
+    "test_domain_shift_asymmetry_10seed.py",
 }
 
 # Newer, less-battle-tested coverage for recently-added features --
