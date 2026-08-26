@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from causal_chain import CausalSwappingChain, GatedCausalSwappingChain
+from quantum_twin.simulation.causal_chain import CausalSwappingChain, GatedCausalSwappingChain
 
 
 def test_single_hop_chain_has_no_swapping_needed():
@@ -82,7 +82,7 @@ def test_ml_gated_chain_beats_ungated_baseline():
     specific chain class still uses the legacy trainer internally). This
     is a test-quality fix, not a change to project logic.
     """
-    from causal_chain import MLGatedCausalSwappingChain
+    from quantum_twin.simulation.causal_chain import MLGatedCausalSwappingChain
 
     distances = [8.0]
     chain_ungated = CausalSwappingChain(distances_km=distances, seed=1)
@@ -100,7 +100,7 @@ def test_ml_gated_chain_never_sees_true_fidelity_before_deciding():
     model(window) alone, not from peeking at F_live -- verified structurally
     by confirming run_round()'s prediction step happens before any F_live access."""
     import inspect
-    from causal_chain import MLGatedCausalSwappingChain
+    from quantum_twin.simulation.causal_chain import MLGatedCausalSwappingChain
     source = inspect.getsource(MLGatedCausalSwappingChain.run_round)
     pred_line = source.find("model(")
     fidelity_access_line = source.find("F_live[idx]")

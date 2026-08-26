@@ -11,12 +11,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from physics_config import PhysicsConfig
-from telemetry_interface import (
-    SyntheticWDMSource, CSVTelemetrySource, ParquetTelemetrySource, LiveWDMSource,
-    WDM_TELEMETRY_SCHEMA, TelemetrySchema, detect_missing_values, detect_outliers_iqr,
-    resample_to_regular_grid, normalize_columns,
-)
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.interface import SyntheticWDMSource, CSVTelemetrySource, ParquetTelemetrySource, LiveWDMSource, WDM_TELEMETRY_SCHEMA, TelemetrySchema, detect_missing_values, detect_outliers_iqr, resample_to_regular_grid, normalize_columns
 
 
 def test_synthetic_source_read_matches_schema_columns():
@@ -224,7 +220,7 @@ def test_source_agnosticism_end_to_end(tmp_path):
     TelemetrySource object supplied the DataFrame, source-agnosticism is
     genuinely demonstrated, not just architecturally implied."""
     import torch
-    from models import EdgeLSTM
+    from quantum_twin.ml.lstm import EdgeLSTM
 
     src = SyntheticWDMSource(n_steps=100, config=PhysicsConfig(SEED=7))
     df = src.read()

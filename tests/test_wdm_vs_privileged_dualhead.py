@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from physics_config import PhysicsConfig
-from dataset_v3 import QuantumNetworkDatasetV3
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
 from run_experiment_wdm_vs_privileged_dualhead import build_dual_head_windows
 
 

@@ -10,9 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import torch
 
-from temporal_conformal import (
-    AdaptiveConformalPredictor, run_adaptive_conformal, compute_windowed_coverage,
-)
+from quantum_twin.evaluation.temporal_conformal import AdaptiveConformalPredictor, run_adaptive_conformal, compute_windowed_coverage
 
 
 def _dummy_predictor(x):

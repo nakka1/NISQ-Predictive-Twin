@@ -12,7 +12,7 @@ import numpy as np
 import torch
 
 from run_edge_e2e_benchmark import run_e2e_benchmark
-from purification import DensityMatrixBBPSSW
+from quantum_twin.quantum.purification import DensityMatrixBBPSSW
 
 
 class _DummyModel(torch.nn.Module):

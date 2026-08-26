@@ -7,8 +7,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from policy_engine import PolicyEngine, RepeaterState, Action
-from risk_aware_controller import RiskAwareController
+from quantum_twin.control.policy import PolicyEngine, RepeaterState, Action
+from quantum_twin.control.risk_aware import RiskAwareController
 
 
 def test_policy_engine_matches_risk_aware_controller_without_swap():

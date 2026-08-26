@@ -14,14 +14,9 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
-from physics_config import PhysicsConfig
-from dataset_v3 import QuantumNetworkDatasetV3
-from temporal_leakage_audit import (
-    check_scaler_fit_matches_train_only, check_no_test_only_row_in_scaler_fit,
-    check_future_leakage_in_window, check_train_test_target_temporal_ordering,
-    check_window_construction_arithmetic, check_no_overlapping_target_leakage, run_full_audit,
-    check_four_way_split_temporal_ordering,
-)
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+from quantum_twin.evaluation.temporal_leakage import check_scaler_fit_matches_train_only, check_no_test_only_row_in_scaler_fit, check_future_leakage_in_window, check_train_test_target_temporal_ordering, check_window_construction_arithmetic, check_no_overlapping_target_leakage, run_full_audit, check_four_way_split_temporal_ordering
 
 
 def _build_real_pipeline_artifacts(n_steps=1000, window_size=20, test_size=0.2, seed=42):
@@ -141,7 +136,7 @@ def test_no_test_only_row_in_scaler_fit_detects_overreach():
 
 
 def test_four_way_split_temporal_ordering_passes_for_correctly_ordered_split():
-    from model_selection_protocol import make_four_way_split
+    from quantum_twin.evaluation.model_selection import make_four_way_split
     df = pd.DataFrame({"value": range(1000)})
     split = make_four_way_split(df)
     result = check_four_way_split_temporal_ordering(split, reference_column="value")
@@ -156,7 +151,7 @@ def test_four_way_split_temporal_ordering_detects_shuffled_source_data():
     ordered -- this test verifies the FIXED, value-based check correctly
     flags a source DataFrame that was shuffled before splitting, which
     the tautological version would have silently passed."""
-    from model_selection_protocol import make_four_way_split
+    from quantum_twin.evaluation.model_selection import make_four_way_split
     df = pd.DataFrame({"value": range(1000)})
     df_shuffled = df.sample(frac=1, random_state=0).reset_index(drop=True)
     split = make_four_way_split(df_shuffled)
@@ -169,9 +164,9 @@ def test_four_way_split_temporal_ordering_on_real_dataset_v3_pipeline():
     dataset (not just a synthetic 'value' column), using the dataset's
     own row-order as the reference -- confirming the actual production
     dataset generator produces a genuinely orderable, non-shuffled series."""
-    from model_selection_protocol import make_four_way_split
-    from physics_config import PhysicsConfig
-    from dataset_v3 import QuantumNetworkDatasetV3
+    from quantum_twin.evaluation.model_selection import make_four_way_split
+    from quantum_twin.core.config import PhysicsConfig
+    from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
 
     cfg = PhysicsConfig(SEED=9)
     ds = QuantumNetworkDatasetV3(n_steps=500, config=cfg)

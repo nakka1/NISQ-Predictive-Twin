@@ -28,8 +28,8 @@ import pandas as pd
 import torch
 from sklearn.preprocessing import MinMaxScaler
 
-from quantum_channel import QuantumNoiseChannel
-from telemetry import WDMTelemetryGenerator
+from quantum_twin.quantum.channel import QuantumNoiseChannel
+from quantum_twin.optical.telemetry import WDMTelemetryGenerator
 
 
 class QuantumNetworkDataset:

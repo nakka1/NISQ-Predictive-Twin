@@ -9,9 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from controller_robustness import (apply_prediction_noise, apply_bias, apply_calibration_error,
-                                     apply_ood_shift, evaluate_robustness)
-from risk_aware_controller import RiskAwareController
+from quantum_twin.control.robustness import apply_prediction_noise, apply_bias, apply_calibration_error, apply_ood_shift, evaluate_robustness
+from quantum_twin.control.risk_aware import RiskAwareController
 
 
 def test_apply_bias_shifts_mu_by_exact_amount():

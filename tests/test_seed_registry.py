@@ -7,7 +7,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from seed_registry import SeedRegistry, compute_config_hash
+from quantum_twin.evaluation.seed_registry import SeedRegistry, compute_config_hash
 
 
 def test_register_returns_record_with_required_fields():

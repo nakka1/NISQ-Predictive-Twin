@@ -13,9 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 import pytest
 
-from model_selection_protocol import (
-    make_four_way_split, ModelSelectionProtocol, ProtocolViolationError,
-)
+from quantum_twin.evaluation.model_selection import make_four_way_split, ModelSelectionProtocol, ProtocolViolationError
 
 
 def _make_df(n=1000):
@@ -163,7 +161,7 @@ def test_conformal_calibration_uses_calibration_split_not_test():
     the calibration set is genuinely disjoint from the (still-locked)
     test set at the point calibration happens, since get_test_data()
     would raise ProtocolViolationError if called at this point."""
-    from uncertainty_methods import ConformalPredictor
+    from quantum_twin.ml.uncertainty import ConformalPredictor
     import torch
 
     df = _make_df(1000)

@@ -9,8 +9,8 @@ commitment not to silently invalidate past results.
 
     legacy/dataset.py  -- QuantumNetworkDataset: the pre-causal,
         Ornstein-Uhlenbeck-based fidelity generator. Superseded by
-        dataset_v3.QuantumNetworkDatasetV3 (causal, WDM/quantum-feature
-        -separated, leakage-free). See legacy/README.md for the full
+        quantum_twin.optical.wdm.QuantumNetworkDatasetV3 (causal, WDM/quantum
+        -feature-separated, leakage-free). See legacy/README.md for the full
         history and every experiment script still consuming this module.
 
 Do NOT add new functionality here. Do NOT import from `legacy/` in any

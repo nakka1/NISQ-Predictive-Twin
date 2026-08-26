@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from equivalence_testing import tost_paired
+from quantum_twin.evaluation.equivalence import tost_paired
 
 
 def test_tost_detects_equivalence_for_small_difference_large_margin():

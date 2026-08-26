@@ -12,10 +12,9 @@ import torch
 import torch.nn as nn
 import pytest
 
-from models_probabilistic import (EdgeLSTMProbabilistic, GaussianNLLWithCostSensitivity,
-                                   train_edge_lstm_probabilistic, evaluate_calibration)
-from three_state_controller import ThreeStateController
-from repeater import QuantumRepeaterNode
+from quantum_twin.ml.probabilistic import EdgeLSTMProbabilistic, GaussianNLLWithCostSensitivity, train_edge_lstm_probabilistic, evaluate_calibration
+from quantum_twin.control.policies import ThreeStateController
+from quantum_twin.simulation.network import QuantumRepeaterNode
 
 
 def test_edge_lstm_probabilistic_output_shapes_and_bounds():
@@ -142,8 +141,8 @@ def test_ensemble_probabilistic_predictor_sigma_varies_across_samples():
     (nearly) constant across samples -- it should reflect genuine
     inter-model disagreement, which varies with how ambiguous each
     sample is."""
-    from models_probabilistic import EnsembleProbabilisticPredictor
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import EnsembleProbabilisticPredictor
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(6)
     models = [EdgeLSTM(input_size=4, hidden_size=6) for _ in range(5)]
     ensemble = EnsembleProbabilisticPredictor(models)
@@ -155,8 +154,8 @@ def test_ensemble_probabilistic_predictor_sigma_varies_across_samples():
 
 
 def test_ensemble_probabilistic_predictor_sigma_floor_prevents_zero():
-    from models_probabilistic import EnsembleProbabilisticPredictor
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import EnsembleProbabilisticPredictor
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(7)
     base_model = EdgeLSTM(input_size=3, hidden_size=4)
     identical_models = [base_model, base_model, base_model]
@@ -167,8 +166,8 @@ def test_ensemble_probabilistic_predictor_sigma_floor_prevents_zero():
 
 
 def test_train_ensemble_probabilistic_returns_working_predictor():
-    from models_probabilistic import train_ensemble_probabilistic
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import train_ensemble_probabilistic
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(8)
     X = torch.rand(150, 8, 3)
     y = torch.rand(150, 1)
@@ -184,8 +183,8 @@ def test_train_ensemble_probabilistic_returns_working_predictor():
 def test_ensemble_probabilistic_predictor_works_with_three_state_controller():
     """End-to-end: the ensemble predictor must be usable by
     ThreeStateController exactly like EdgeLSTMProbabilistic (duck typing)."""
-    from models_probabilistic import EnsembleProbabilisticPredictor
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import EnsembleProbabilisticPredictor
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(9)
     models = [EdgeLSTM(input_size=3, hidden_size=4) for _ in range(3)]
     ensemble = EnsembleProbabilisticPredictor(models)
@@ -199,7 +198,7 @@ def test_ensemble_probabilistic_predictor_works_with_three_state_controller():
 
 def test_calibrate_sigma_temperature_matches_closed_form():
     """T = sqrt(mean((y-mu)^2 / sigma_raw^2)) -- verify against a hand-computed case."""
-    from models_probabilistic import calibrate_sigma_temperature
+    from quantum_twin.ml.probabilistic import calibrate_sigma_temperature
     mu = np.array([0.5, 0.5, 0.5])
     sigma_raw = np.array([0.1, 0.1, 0.1])
     y = np.array([0.7, 0.3, 0.5])  # residuals: 0.2, -0.2, 0.0
@@ -209,7 +208,7 @@ def test_calibrate_sigma_temperature_matches_closed_form():
 
 def test_calibrate_sigma_temperature_one_when_already_well_calibrated():
     """If sigma_raw already exactly matches |y-mu| everywhere, temperature should be ~1."""
-    from models_probabilistic import calibrate_sigma_temperature
+    from quantum_twin.ml.probabilistic import calibrate_sigma_temperature
     rng = np.random.default_rng(0)
     mu = rng.uniform(0, 1, 200)
     errors = rng.normal(0, 0.1, 200)
@@ -220,8 +219,8 @@ def test_calibrate_sigma_temperature_one_when_already_well_calibrated():
 
 
 def test_ensemble_predictor_sigma_temperature_scales_output():
-    from models_probabilistic import EnsembleProbabilisticPredictor
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import EnsembleProbabilisticPredictor
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(11)
     models = [EdgeLSTM(input_size=3, hidden_size=4) for _ in range(3)]
     ensemble_raw = EnsembleProbabilisticPredictor(models, sigma_temperature=1.0)
@@ -236,8 +235,8 @@ def test_train_ensemble_probabilistic_with_bootstrap_gives_more_diverse_sigma():
     """Bootstrap resampling should increase inter-model disagreement (raw
     sigma, before any temperature scaling) relative to training every
     member on identical data."""
-    from models_probabilistic import train_ensemble_probabilistic
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import train_ensemble_probabilistic
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(12)
     X = torch.rand(300, 8, 3)
     y = torch.rand(300, 1)
@@ -266,8 +265,8 @@ def test_train_ensemble_probabilistic_with_bootstrap_gives_more_diverse_sigma():
 def test_train_ensemble_probabilistic_calibration_uses_held_out_slice_only():
     """The calibration_fraction slice must be the LAST rows (chronological
     hold-out), never included in any member's training data."""
-    from models_probabilistic import train_ensemble_probabilistic
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import train_ensemble_probabilistic
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(13)
     X = torch.rand(200, 6, 3)
     y = torch.rand(200, 1)
@@ -281,8 +280,8 @@ def test_train_ensemble_probabilistic_calibration_uses_held_out_slice_only():
 
 
 def test_train_ensemble_probabilistic_calibrate_temperature_false_keeps_raw_scale():
-    from models_probabilistic import train_ensemble_probabilistic
-    from models import EdgeLSTM
+    from quantum_twin.ml.probabilistic import train_ensemble_probabilistic
+    from quantum_twin.ml.lstm import EdgeLSTM
     torch.manual_seed(14)
     X = torch.rand(200, 6, 3)
     y = torch.rand(200, 1)

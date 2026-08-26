@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from multiple_comparisons import holm_bonferroni, benjamini_hochberg
+from quantum_twin.evaluation.multiple_comparisons import holm_bonferroni, benjamini_hochberg
 
 
 def test_holm_bonferroni_matches_statsmodels_reference():

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from risk_aware_controller import RiskAwareController, RiskCostConfig
+from quantum_twin.control.risk_aware import RiskAwareController, RiskCostConfig
 
 
 def test_confident_good_pair_decides_purify():

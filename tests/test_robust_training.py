@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import torch
 import pytest
 
-from models import EdgeLSTM
-from models_robust_training import train_edge_lstm_robust, EnsemblePredictor, train_edge_lstm_ensemble
+from quantum_twin.ml.lstm import EdgeLSTM
+from quantum_twin.ml.lstm import train_edge_lstm_robust, EnsemblePredictor, train_edge_lstm_ensemble
 
 
 def test_train_edge_lstm_robust_returns_trained_model_and_val_loss():

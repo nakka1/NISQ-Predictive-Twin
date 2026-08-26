@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from physics_config import PhysicsConfig
-from environment import QuantumRepeaterEnvironment
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.simulation.environment import QuantumRepeaterEnvironment
 
 
 def test_reset_returns_valid_observation():

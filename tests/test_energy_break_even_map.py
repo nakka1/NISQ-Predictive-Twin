@@ -12,7 +12,7 @@ from run_energy_sensitivity_analysis import (
     find_break_even_qpu_energy, find_break_even_inference_energy,
     find_break_even_prediction_frequency, build_break_even_map,
 )
-from energy_model import EnergyConfig, summarize_run_energy
+from quantum_twin.evaluation.energy import EnergyConfig, summarize_run_energy
 from run_energy_sensitivity_analysis import build_synthetic_rounds
 
 

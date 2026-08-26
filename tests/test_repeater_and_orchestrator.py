@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 import torch.nn as nn
-from repeater import QuantumRepeaterNode
-from orchestrator import DigitalTwinOrchestrator
+from quantum_twin.simulation.network import QuantumRepeaterNode
+from quantum_twin.control.admission import DigitalTwinOrchestrator
 
 
 # ---------------------------------------------------------------------
@@ -139,9 +139,9 @@ def test_configured_deployment_latency_drives_physics_not_measured_latency():
     (identical every step), while measured_inference_latency_s is recorded
     separately and is free to vary with machine timing noise."""
     import torch
-    from models import EdgeLSTM
-    from orchestrator import DigitalTwinOrchestrator
-    from repeater import QuantumRepeaterNode
+    from quantum_twin.ml.lstm import EdgeLSTM
+    from quantum_twin.control.admission import DigitalTwinOrchestrator
+    from quantum_twin.simulation.network import QuantumRepeaterNode
 
     torch.manual_seed(0)
     model = EdgeLSTM(input_size=4, hidden_size=8)
@@ -165,9 +165,9 @@ def test_default_behavior_unchanged_without_deployment_latency():
     """Backward-compatibility guard: omitting deployment_latency_s must
     preserve the ORIGINAL behavior exactly (measured tau_inf drives physics)."""
     import torch
-    from models import EdgeLSTM
-    from orchestrator import DigitalTwinOrchestrator
-    from repeater import QuantumRepeaterNode
+    from quantum_twin.ml.lstm import EdgeLSTM
+    from quantum_twin.control.admission import DigitalTwinOrchestrator
+    from quantum_twin.simulation.network import QuantumRepeaterNode
 
     torch.manual_seed(1)
     model = EdgeLSTM(input_size=4, hidden_size=8)

@@ -9,7 +9,7 @@ causal physics simulation (Qiskit Aer), predictive machine learning
 (PyTorch), and calibrated decision theory into a single, closed-loop,
 extensively tested platform.
 
-**531 tests passing.** Full development history (85 chronological
+**545 tests passing.** Full development history (115 chronological
 addenda — every bug found, every negative result, every honest
 limitation) lives in [`docs/history.md`](docs/history.md).
 
@@ -216,7 +216,274 @@ loads each subpackage (PEP 562) only when actually accessed, and the
 EXACT reverted migration (`QuantumMemory`) was re-attempted and now
 succeeds cleanly — both import paths resolve to the identical class,
 the original cycle-triggering consumer (`environment.py`) imports
-without error, and all dependent tests pass unchanged (eighty-fifth addendum).
+without error, and all dependent tests pass unchanged (eighty-fifth
+addendum). A second module (`reproducibility.py`) was migrated next,
+uncovering a genuinely DIFFERENT circular-import cycle (a sibling shim,
+`quantum_twin/evaluation/statistics.py`, still pointing at the old root
+location) — fixed the same way, verified the same way: both import
+paths resolve to the identical function, both real consumers work,
+all dependent tests pass (eighty-sixth addendum). A third module
+(`quantum_channel.py`) was migrated next — this time the sibling-shim
+check (applying the eighty-sixth addendum's lesson proactively) found
+and fixed a second file (`physics_engine.py`) pointing at the old
+location BEFORE attempting the migration, and it succeeded on the first
+try with no circular-import bug at all (eighty-seventh addendum). A
+fourth module (`telemetry_source.py`) followed the same pattern —
+succeeding immediately, while also catching a real naming discrepancy
+(`RealWDMTelemetrySource` turned out to be a plain alias for
+`CSVTelemetrySource`, not a separate class) preserved exactly through
+the migration (eighty-eighth addendum). A fifth module
+(`three_state_controller.py`) migrated with nothing to fix at all —
+reported honestly as what happened, not as license to skip
+verification on future ones (eighty-ninth addendum). A sixth module
+(`simple_baselines.py`) was merged into the SAME target file as the
+fifth — this proved riskier: a real class-definition-time `NameError`
+(a type annotation evaluated before its import) was caught immediately
+and fixed (ninetieth addendum). A seventh module
+(`network_topology.py`) hit a genuinely more complex, multi-hop cycle
+spanning five files, revealing that OTHER subpackage `__init__.py`
+files (not just the top-level one) share the same eager-import
+pattern — `quantum_twin/simulation/__init__.py` was fixed the same way
+(PEP 562), and six more subpackages were confirmed (by direct
+inspection) to still carry the same latent pattern (ninety-first
+addendum's find; fixed in the very next addendum below). All six
+remaining subpackage `__init__.py` files (`quantum`, `evaluation`,
+`optical`, `ml`, `control`, `core`) were then fixed PROACTIVELY in one
+pass — before any future migration could hit the same cycle reactively
+a third time — verified via six new subprocess-based tests confirming
+each is genuinely lazy, and all seven prior migrations still work
+(ninety-second addendum). Seven modules migrated so far, out of ~22
+remaining shim files — deliberately incremental throughout, but the
+entire class of circular-import bug these two addenda kept finding
+should no longer recur for any future migration, regardless of which
+subpackage it touches. An eighth module (`entanglement_swapping.py`)
+then revealed a THIRD, genuinely distinct kind of cycle — two co
+-located root-level re-export sources depending on each other directly
+(`causal_chain.py` importing back from `entanglement_swapping`), which
+neither prior fix prevents — resolved by decoupling the two re-exports
+into separate lazy mappings rather than merging them into one file's
+top-level imports (ninety-third addendum). A ninth module
+(`quantum_channel_v3.py`) completed the same target file the eighty
+-seventh addendum had started, hitting the SAME kind of declaration
+-order bug as the sixth module's torch ordering (this time a
+`numpy`-before-class-definition `NameError`) — caught by direct testing
+and fixed, with the migrated class verified to reproduce this project's
+documented golden fidelity value to better than 1e-9 (ninety-fourth
+addendum). Nine modules migrated so far, out of ~20 remaining shim
+files. A tenth module (`purification.py`) followed, using a quoted
+heredoc delimiter to permanently avoid the shell-escaping bug from
+before, and correctly preserving a transitive private-name re-export
+(`werner_state`/`_IDEAL_BELL`) a real consumer
+(`quantum_runtime_profiler.py`) genuinely depends on — verified to
+reproduce this project's exact documented golden purification value
+(ninety-fifth addendum). An eleventh module (`evaluation.py`) followed
+with the smoothest run in the whole series — no bugs, no gaps, no
+cycles (ninety-sixth addendum). A twelfth module (`energy_model.py`,
+the last large-consumer-count candidate) migrated cleanly on the code
+side, but surfaced a genuinely new risk category: two existing tests
+checked the ROOT module's own `__doc__` for required terminology
+disclosures, which broke when the substantive docstring moved to the
+new real location — fixed by pointing those self-audit tests at the
+correct file (ninety-seventh addendum). A thirteenth module
+(`telemetry.py`) followed cleanly, proactively checking for the
+docstring-self-audit risk the prior addendum surfaced (none found)
+(ninety-eighth addendum). A fourteenth module — `environment.py`,
+the EXACT module whose import chain originally triggered the circular
+-import bug the sixty-third addendum found — was migrated cleanly on
+the first attempt, its three internal dependencies (QuantumChannel,
+QuantumMemory, DensityMatrixBBPSSW) all already-migrated modules,
+proving the structural fix holds against its own origin (ninety-ninth
+addendum). A fifteenth module (`models_robust_training.py`) followed,
+verifying a genuinely new case: a FUNCTION-LEVEL (not module-level)
+import in `models_probabilistic.py` referencing this module — checked
+directly and confirmed it could never have caused a cycle regardless of
+migration order, since it only executes when its enclosing function is
+called (one-hundredth addendum). A sixteenth module
+(`models_probabilistic.py`) required a genuinely new structural
+decision — its content was referenced by THREE separate sibling shims,
+so a NEW dedicated file (`quantum_twin/ml/probabilistic.py`) was
+created rather than cramming it into an already-crowded one; a real
+copy-paste typo was caught and fixed immediately while updating the
+sibling shims (one-hundred-first addendum). A seventeenth module
+(`models_dual_head.py`, 16 consumers) followed the same
+new-dedicated-file pattern — another real editing slip (a no-op
+old_str/new_str pair) was caught by re-reading the file rather than
+trusting the tool's success response (one-hundred-second addendum). An
+eighteenth module (`orchestrator.py`) followed — the EXACT
+`run_intelligent()`/`run_blind_baseline()` logic this project's
+controller comparisons have reused throughout its history, migrated
+cleanly; a second sibling shim under a different namespace
+(`quantum_twin.simulation.orchestrator`) was found proactively and
+updated too (one-hundred-third addendum). A nineteenth module
+(`repeater.py`, 26 consumers — the largest in this entire series) then
+created a genuinely new structural situation: a BIDIRECTIONAL
+cross-subpackage dependency (`quantum_twin.control.admission` now
+needs `quantum_twin.simulation.network`, while
+`quantum_twin.simulation.orchestrator` already needed
+`quantum_twin.control.admission`) — verified to work cleanly in both
+directions, relying entirely on the lazy-loading fixes to both
+subpackages' `__init__.py` files (one-hundred-fourth addendum).
+Nineteen modules migrated so far, out of ~10 remaining shim files —
+the three largest remaining candidates (`physics_config.py`: 69
+consumers, `dataset_v3.py`: 50, `models.py`: 44) remain deliberately
+unmigrated, each used so pervasively that migrating them would touch
+dozens of files across the entire codebase — a fundamentally different
+scale of undertaking than anything completed in this series so far. A
+twentieth module — `models.py` itself, the largest of the three,
+44 consumers — was then migrated cleanly, surfacing a genuinely
+interesting historical finding along the way: a comment in
+`baselines.py` warning of a circular-import risk that, verified
+directly, turned out to be a stale artifact (`models.py`'s own imports
+are limited to `torch`/`torch.nn`, with zero project-internal
+dependencies) rather than a live risk — documented rather than
+silently resolved either way (one-hundred-fifth addendum). A twenty
+-first module — `dataset_v3.py`, 50 consumers, the second-largest in
+this series — followed, reproducing this project's exact documented
+golden dataset hash via both import paths; running the full test suite
+surfaced one real failure that turned out to require updating the TEST
+itself, not the code — a genuine, correct module-level dependency
+between two related submodules that a stricter "zero eager loading"
+check had not anticipated (one-hundred-sixth addendum). The twenty
+-second and FINAL module — `physics_config.py` itself, 69 consumers,
+the single largest in the entire project, with the widest sibling
+-shim footprint of the whole series (eight shims across four
+subpackages) — was then migrated cleanly on the first attempt: the
+ultimate, cumulative validation of every structural fix this series
+built, since nearly every other migrated module transitively depends
+on this one. All twenty-one prior migrations were re-verified to still
+work afterward (one-hundred-seventh addendum). **Twenty-two modules
+migrated in total**, closing out this project's incremental TCC item 6
+migration series — every `quantum_twin/` subpackage `__init__.py` now
+uses lazy loading, every migrated file's content lives in exactly one
+real location with the root file as a thin, backward-compatible
+re-export, and zero consumers anywhere in this project needed to
+change a single import line. ~6 small-consumer-count shim files remain
+unmigrated. **The `src/quantum_twin/` layout itself was then
+implemented** (one-hundred-eighth addendum): a `pyproject.toml` plus
+`pip install -e .` (an editable install, the standard professional
+mechanism for exactly this) made `import quantum_twin` resolve
+correctly regardless of physical location — verified directly from
+outside the project directory entirely, not just assumed — with ZERO
+consumer files modified (not one of the 64 `run_*.py` scripts, ~68
+test files, or 22 migrated shims needed a single line changed); the
+full 620-test suite passed unchanged after the move. Moving the 64
+`run_*.py` scripts into a dedicated `experiments/`/`scripts/`
+directory (the remaining half of the TCC item's fuller request) was
+investigated but not attempted in the same pass: 26 test files import
+these scripts directly, and the scripts themselves depend on 43 other
+root-level files for their own imports — a genuinely different, more
+consumer-dense kind of change than the clean `src/` package move,
+requiring its own careful path-resolution design, stated honestly as
+remaining work rather than rushed through without matching care. **That
+remaining half was completed next** (one-hundred-ninth addendum): all
+64 scripts moved into `experiments/`, each given a small,
+mechanically-generated `sys.path` bootstrap (not hand-edited
+individually) so their own imports of the 43 root-level files continue
+resolving; `tests/conftest.py` gained one new line adding
+`experiments/` to the test-collection path, so all 26 dependent test
+files kept working with zero content changes. Verifying the CI
+workflow for this move surfaced something more serious: the PRIOR
+addendum's own `src/quantum_twin/` move had already silently broken
+CI (no job installed the package via `pip install -e .`, so every
+`import quantum_twin` would fail on a fresh checkout) — caught by
+direct reproduction (`pip uninstall` then `import quantum_twin`) before
+it could ship, not assumed safe. Fixed in the same pass, alongside
+updating the CI's one direct script import and the README's two
+quick-start commands. The full 620-test suite passed unchanged
+throughout. **This closes the TCC item 6 "reestruturação completa"
+request** — `src/quantum_twin/` (the real package), `experiments/` (64
+scripts), `tests/`, `docs/`, and now `configs/` are all properly
+separated (one-hundred-tenth addendum: `config.yaml` moved into
+`configs/`, with all 53 scripts' own default arguments updated
+programmatically, plus a formal audit resolving a real, previously
+-unaudited TCC item 6 rule violation — `paired_analysis`'s real
+implementation had been living inside a `run_*.py`-named file, depended
+on directly by a genuine production module inside `quantum_twin` itself;
+migrated into the package, closing the gap). **Total project test suite: 624 tests, all passing.**
+
+A user question ("qual o motivo de ainda ter tanto arquivo .py na raiz
+do repositorio?") prompted a formal audit distinguishing the 22
+deliberate backward-compatibility shims from 21 root files containing
+REAL content that never had a corresponding `quantum_twin/` location
+to invert in the first place — this second group was never in scope
+for the original migration series, which was specifically about
+inverting EXISTING shims. A second migration wave began
+(one-hundred-eleventh addendum), migrating four of these 21 files
+using the same discipline but creating NEW package locations:
+`temporal_leakage_audit.py`, `telemetry_interface.py` (which surfaced
+a real, pre-existing naming collision — two genuinely different
+`TelemetrySource` classes already coexisting in this project —
+resolved without silently overwriting the existing package-level
+mapping), `risk_aware_controller.py` (12 consumers, the largest in
+this wave), and `policy_engine.py` (which depends on
+`risk_aware_controller.py`, migrated in the same pass, verifying a
+within-addendum dependency chain). A real, independently-found gap —
+`c_nisq.py`'s entities had never been added to the evaluation
+subpackage's lazy mapping since the eighty-first addendum — was fixed
+along the way. **Total project test suite: 634 tests, all passing.**
+
+Seven more Group 2 modules followed (one-hundred-twelfth addendum):
+`validation_taxonomy.py`, `equivalence_testing.py`,
+`device_management.py`, `master_experiment_db.py`,
+`temporal_conformal.py`, `quantum_runtime_profiler.py` (whose migrated
+profiler's output initially appeared to mismatch a documented golden
+value — investigated directly rather than assumed broken, correctly
+identifying it as the density-matrix-simulation result rather than the
+closed-form analytical one, a distinct but closely related
+computation with its own separately-documented golden value), and
+`controller_robustness.py` (depending on `RiskAwareController`,
+verifying a dependency chain spanning two consecutive addenda).
+**Total project test suite: 646 tests, all passing.**
+
+Five more Group 2 modules followed (one-hundred-thirteenth addendum):
+`models_architectures.py`, `uncertainty_methods.py`,
+`multiple_comparisons.py`, `seed_registry.py`, and
+`model_selection_protocol.py` — all confirmed circular-dependency-free
+during audit, migrated cleanly with functional verification for each
+(a real `ModelSelectionProtocol` correctly enforcing its
+freeze-before-test-access rule; a real `holm_bonferroni()` call
+producing correctly monotonic adjusted p-values, among others).
+**Total project test suite: 654 tests, all passing.**
+
+The final five Group 2 modules followed (one-hundred-fourteenth
+addendum), closing out this second migration wave entirely:
+`causal_intervention.py` (a real gap — a private helper omitted from
+the root re-export — caught immediately when its test failed, fixed in
+the same step), `repeater_chain.py`, `closed_loop_multihop_environment.py`,
+`causal_chain.py` (the OTHER side of the ninety-third addendum's
+reverse-dependency cycle discovery — verified to depend on six
+already-migrated modules with zero remaining circular-import risk, and
+migrated successfully on the first attempt), and `baselines.py` (whose
+historical "avoid circular import" comment, already verified stale in
+the one-hundred-fifth addendum, was resolved consistently rather than
+re-investigated from scratch). **All twenty-one Group 2 modules are
+now migrated.** Combined with the twenty-two modules from the original
+migration series, every root-level file identified by either audit as
+containing real content now has its implementation inside
+`src/quantum_twin/`, with the root file remaining as a thin,
+backward-compatible re-export. **Total project test suite: 662 tests, all passing.**
+
+Following an explicit request for a genuinely professional repository
+layout, all 43 root-level shims were then eliminated entirely
+(one-hundred-fifteenth addendum): a complete name → real-path mapping
+was built via Python's `ast` module, applied mechanically to rewrite
+374 import statements across 107 consumer files, then the shims were
+deleted. Two test files that specifically verified shim-vs-package
+identity (137 tests total) were replaced with a curated 21-test
+successor preserving only genuinely still-relevant coverage — package
+lazy-loading guarantees, real technical findings, and golden-value
+reproduction — with the full historical narrative remaining intact in
+this history document rather than duplicated in test form. Deleting
+the shims immediately surfaced four real residual dependencies the
+shims had been silently masking (`quantum_twin/quantum/__init__.py`'s
+own lazy mapping, `quantum_twin/quantum/swapping.py`'s own import, and
+two imports inside `legacy/dataset.py`) — found via a systematic `ast`
+-based sweep of the entire package tree, not just the two that
+surfaced reactively, and all fixed. **The project root now contains
+zero `.py` files** — every line of production code lives in exactly
+one place, `src/quantum_twin/`. **Total project test suite: 545 tests,
+all passing** (662 minus ~117 now-obsolete shim-coexistence tests, a
+net reduction reflecting removed obsolete content, not lost coverage).
 
 ## 6. ML models
 
@@ -576,10 +843,11 @@ that doesn't exist.
 
 ```bash
 pip install -r requirements.txt
-pytest                    # full suite, 531 tests
+pip install -e .          # editable install of the quantum_twin package (src/ layout, one-hundred-eighth addendum)
+pytest                    # full suite, 545 tests
 pytest -m unit -q         # fast subset only
-python run_closed_loop_demo.py --config config.yaml
-python run_master_report.py --config config.yaml   # consolidates outputs/*.csv into outputs/master_report/
+python experiments/run_closed_loop_demo.py --config configs/config.yaml
+python experiments/run_master_report.py --config configs/config.yaml   # consolidates outputs/*.csv into outputs/master_report/
 ```
 
 ## 15. Future experimental validation
@@ -613,5 +881,5 @@ Apache License 2.0 — see [`LICENSE`](LICENSE).
 ---
 
 **For the complete, unabridged development history** — every one of the
-85 addenda, every bug found and fixed with its full investigation, every
+115 addenda, every bug found and fixed with its full investigation, every
 honestly-reported negative result — see [`docs/history.md`](docs/history.md).

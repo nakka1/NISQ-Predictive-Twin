@@ -7,7 +7,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from evaluation import compute_confusion_matrix, compute_extended_metrics, summarize_tradeoff
+from quantum_twin.evaluation.prediction import compute_confusion_matrix, compute_extended_metrics, summarize_tradeoff
 
 
 def test_confusion_matrix_all_categories():

@@ -24,7 +24,7 @@ def test_run_one_seed_is_genuinely_deterministic():
     settings) specifically so this determinism property can be verified
     quickly -- the property being tested (does the same seed give the
     same result) does not require full-scale training to demonstrate."""
-    cfg = load_config("config.yaml")
+    cfg = load_config("configs/config.yaml")
     light_cfg = {
         "dataset": {**cfg["dataset"], "n_steps": 300, "window_size": 10},
         "loss": cfg["loss"], "model": {"hidden_size": 8},
@@ -40,7 +40,7 @@ def test_run_one_seed_matches_the_eighty_third_addendum_single_run():
     -third addendum's own single-seed run exactly (both use the SAME
     nominal seed, and with the seeding bug fixed, both are now genuinely
     deterministic and should agree)."""
-    cfg = load_config("config.yaml")
+    cfg = load_config("configs/config.yaml")
     result = run_one_seed(42, cfg)
     assert abs(result["diag_A_MAE"] - 0.27716) < 1e-4
     assert abs(result["B_to_A_MAE"] - 0.25868) < 1e-4

@@ -11,11 +11,7 @@ import numpy as np
 import torch
 import pytest
 
-from uncertainty_methods import (
-    EdgeLSTMMCDropout, train_mc_dropout, MCDropoutPredictor,
-    EdgeLSTMQuantile, train_quantile_regression, QuantileRegressionPredictor, pinball_loss,
-    ConformalPredictor, evaluate_uncertainty_method,
-)
+from quantum_twin.ml.uncertainty import EdgeLSTMMCDropout, train_mc_dropout, MCDropoutPredictor, EdgeLSTMQuantile, train_quantile_regression, QuantileRegressionPredictor, pinball_loss, ConformalPredictor, evaluate_uncertainty_method
 
 
 def test_mc_dropout_predict_interval_ordering():

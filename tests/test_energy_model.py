@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from energy_model import EnergyConfig, estimate_energy_breakdown, summarize_run_energy
+from quantum_twin.evaluation.energy import EnergyConfig, estimate_energy_breakdown, summarize_run_energy
 
 
 def test_estimate_energy_breakdown_sums_to_total():
@@ -119,18 +119,22 @@ def test_summarize_run_energy_ratio_is_finite_when_inference_energy_positive():
 
 def test_module_uses_required_energy_terminology():
     """Regression guard for master prompt v4 Fase 18's explicit
-    instruction: energy_model.py must use the required terms
+    instruction: the energy module must use the required terms
     ('simulation-based energy estimate', 'model-based energy analysis')
     somewhere in its own documentation, not just avoid the banned terms
-    -- a positive requirement, not just a negative one."""
-    import energy_model
-    module_doc = energy_model.__doc__
+    -- a positive requirement, not just a negative one. Checks
+    quantum_twin.evaluation.energy's docstring (the REAL implementation,
+    migrated there in the ninety-seventh addendum) rather than root
+    energy_model.py's docstring, which is now a short migration note --
+    the substantive terminology disclosure lives at the real location."""
+    import quantum_twin.evaluation.energy as energy_module
+    module_doc = energy_module.__doc__
     assert "simulation-based energy estimate" in module_doc
     assert "model-based energy analysis" in module_doc
 
 
 def test_module_never_claims_hardware_validation():
-    """Regression guard: energy_model.py's own module docstring must
+    """Regression guard: the energy module's own module docstring must
     never make an UNQUALIFIED hardware-validation claim -- verified
     using this project's own validation_taxonomy audit tool directly.
     The audit correctly FLAGS 'energy-efficient'/'hardware-ready' for
@@ -140,11 +144,14 @@ def test_module_never_claims_hardware_validation():
     an actual claim about this module's own output. This is the SAME
     quoted-example pattern already verified safe for 'real-time'/
     'hardware-ready'/'causal' in the sixty-first addendum's README
-    self-audit -- connecting that established pattern to this module."""
-    import energy_model
-    from validation_taxonomy import audit_text_for_banned_terms
+    self-audit -- connecting that established pattern to this module.
+    Checks quantum_twin.evaluation.energy's docstring (the REAL
+    implementation, migrated in the ninety-seventh addendum) rather
+    than root energy_model.py's now-short re-export docstring."""
+    import quantum_twin.evaluation.energy as energy_module
+    from quantum_twin.evaluation.validation_taxonomy import audit_text_for_banned_terms
 
-    findings = audit_text_for_banned_terms(energy_model.__doc__)
+    findings = audit_text_for_banned_terms(energy_module.__doc__)
     flagged_terms = {term for term, _ in findings}
     # "energy-efficient" IS expected to be flagged (it appears, quoted from
     # the master prompt's own instruction) -- the regression this guards
@@ -157,4 +164,4 @@ def test_module_never_claims_hardware_validation():
     # master-prompt instruction ("Não utilizar resultados... para afirmar:
     # hardware-efficient; energy-efficient; hardware validated"), never as
     # a bare standalone claim like "this system is energy-efficient".
-    assert "para afirmar: hardware" in energy_model.__doc__
+    assert "para afirmar: hardware" in energy_module.__doc__

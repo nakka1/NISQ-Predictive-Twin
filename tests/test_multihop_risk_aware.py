@@ -9,8 +9,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from physics_config import PhysicsConfig
-from closed_loop_multihop_environment import ClosedLoopMultiHopEnvironment, summarize_multihop_run
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.simulation.multihop import ClosedLoopMultiHopEnvironment, summarize_multihop_run
 from run_multihop_risk_aware_comparison import (
     make_blind_controller, make_reactive_controller, make_reactive_risk_aware_controller,
 )

@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from physics_config import PhysicsConfig
-from dataset_v3 import QuantumNetworkDatasetV3, WDMTelemetry, QuantumStateTarget
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3, WDMTelemetry, QuantumStateTarget
 
 
 def test_scaler_is_fit_only_on_training_rows():

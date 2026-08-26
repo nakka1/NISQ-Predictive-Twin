@@ -1,4 +1,4 @@
 N_Hops,Ungated Success (%),Oracle-Gated Success (%),ML-Gated Success (%),Oracle Link Attempts/Round,ML Link Attempts/Round
-1,69.5,99.5,98.31,1.42,1.47
-2,49.5,99.5,98.31,2.81,2.96
-3,32.5,99.0,87.29,4.26,4.84
+1,69.5,99.5,97.46,1.42,1.63
+2,49.5,99.5,95.76,2.81,3.18
+3,32.5,99.0,91.53,4.26,4.6

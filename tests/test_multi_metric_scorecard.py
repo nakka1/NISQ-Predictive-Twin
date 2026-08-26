@@ -8,7 +8,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from energy_model import EnergyConfig
+from quantum_twin.evaluation.energy import EnergyConfig
 from run_multi_metric_scorecard import compute_latency_energy, N_GATES_PER_PURIFY
 
 

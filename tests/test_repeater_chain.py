@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 import torch.nn as nn
-from repeater_chain import QuantumRepeaterChain, MultiPathRouter
+from quantum_twin.simulation.repeater_chain import QuantumRepeaterChain, MultiPathRouter
 
 
 QN_CFG = dict(T1=50e-6, T2=30e-6, depol_prob=0.01, shots=32, seed=7)

@@ -15,10 +15,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from physics_config import PhysicsConfig
-from quantum_channel_v3 import QuantumChannel
-from dataset_v3 import QuantumNetworkDatasetV3
-from network_topology import QuantumNode, NetworkLink, Repeater
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.quantum.channel import QuantumChannel
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+from quantum_twin.simulation.network import QuantumNode, NetworkLink, Repeater
 
 
 # ---------------------------------------------------------------------

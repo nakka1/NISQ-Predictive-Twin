@@ -13,9 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pytest
 
-from physics_config import PhysicsConfig
-from quantum_channel_v3 import QuantumChannel
-from entanglement_swapping import WernerStateSwapping, werner_state
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.quantum.channel import QuantumChannel
+from quantum_twin.quantum.swapping import WernerStateSwapping, werner_state
 from qiskit.quantum_info import state_fidelity
 
 
@@ -92,7 +92,7 @@ def test_purification_succeeds_well_above_chance_for_good_pairs():
     """BBPSSW purification (repeater.py) with low gate noise and negligible
     latency-driven decay should succeed (concordant Z-basis outcomes) well
     above the 50% chance floor -- a known property of the protocol."""
-    from repeater import QuantumRepeaterNode
+    from quantum_twin.simulation.network import QuantumRepeaterNode
     node = QuantumRepeaterNode(T1=200e-6, T2=150e-6, depol_prob=0.001, shots=2048, seed=11)
     success_rate, _counts = node.run_purification()
     assert success_rate > 0.6
@@ -104,6 +104,6 @@ def test_t1_t2_physical_constraint_enforced_in_physics_config():
 
 
 def test_t1_t2_physical_constraint_enforced_in_repeater_node():
-    from repeater import QuantumRepeaterNode
+    from quantum_twin.simulation.network import QuantumRepeaterNode
     with pytest.raises(AssertionError):
         QuantumRepeaterNode(T1=10e-6, T2=25e-6)

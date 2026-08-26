@@ -9,9 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from physics_config import PhysicsConfig
-from causal_intervention import run_intervention, CausalEvidenceLevel, _compute_causal_chain
-from quantum_channel_v3 import QuantumChannel
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.quantum.intervention import run_intervention, CausalEvidenceLevel, _compute_causal_chain
+from quantum_twin.quantum.channel import QuantumChannel
 
 
 def test_intervention_severs_upstream_dependence():

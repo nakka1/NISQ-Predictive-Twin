@@ -43,8 +43,8 @@ not-fully-closed result.
 ## Reproducing any experiment
 
 ```bash
-python run_controller_comparison_multiseed.py --config config.yaml --seeds 42 123 7
-python run_experiment_wdm_vs_privileged_dualhead.py --config config.yaml
-python run_causal_analysis.py --config config.yaml
-python run_energy_sensitivity_analysis.py --config config.yaml
+python experiments/run_controller_comparison_multiseed.py --config configs/config.yaml --seeds 42 123 7
+python experiments/run_experiment_wdm_vs_privileged_dualhead.py --config configs/config.yaml
+python experiments/run_causal_analysis.py --config configs/config.yaml
+python experiments/run_energy_sensitivity_analysis.py --config configs/config.yaml
 ```

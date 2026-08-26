@@ -12,9 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from quantum_channel import QuantumNoiseChannel
-from physics_config import PhysicsConfig
-from quantum_channel_v3 import QuantumChannel
+from quantum_twin.quantum.channel import QuantumNoiseChannel
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.quantum.channel import QuantumChannel
 
 
 @pytest.mark.parametrize("exposure_time", [1e-7, 1e-6, 5e-6, 1e-5, 2e-5])

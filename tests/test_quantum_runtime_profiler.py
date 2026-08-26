@@ -9,9 +9,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from quantum_runtime_profiler import QuantumRuntimeProfiler, STAGE_NAMES
-from purification import DensityMatrixBBPSSW
-from repeater import QuantumRepeaterNode
+from quantum_twin.quantum.runtime_profiler import QuantumRuntimeProfiler, STAGE_NAMES
+from quantum_twin.quantum.purification import DensityMatrixBBPSSW
+from quantum_twin.simulation.network import QuantumRepeaterNode
 
 
 def test_profiled_purification_matches_original_exactly():

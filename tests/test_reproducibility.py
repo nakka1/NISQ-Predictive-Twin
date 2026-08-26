@@ -10,8 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 import pytest
 
-from reproducibility import (save_experiment_manifest, compute_dataset_hash,
-                              verify_dataset_hash, _get_environment_info, _get_git_commit)
+from quantum_twin.evaluation.reproducibility import save_experiment_manifest, compute_dataset_hash, verify_dataset_hash, _get_environment_info, _get_git_commit
 
 
 def test_compute_dataset_hash_deterministic():
@@ -58,7 +57,7 @@ def test_save_experiment_manifest_creates_all_requested_files(tmp_path):
 
 
 def test_save_experiment_manifest_with_model_saves_model_pt(tmp_path):
-    from models import EdgeLSTM
+    from quantum_twin.ml.lstm import EdgeLSTM
     experiment_dir = str(tmp_path / "test_experiment_model")
     model = EdgeLSTM(input_size=4, hidden_size=8)
 
@@ -109,7 +108,7 @@ def test_save_experiment_manifest_plots_directory(tmp_path):
 
 
 def test_generate_experiment_id_is_unique_across_calls():
-    from reproducibility import generate_experiment_id
+    from quantum_twin.evaluation.reproducibility import generate_experiment_id
     id1 = generate_experiment_id()
     id2 = generate_experiment_id()
     assert id1 != id2

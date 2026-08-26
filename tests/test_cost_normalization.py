@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import numpy as np
 
-from risk_aware_controller import RiskAwareController
+from quantum_twin.control.risk_aware import RiskAwareController
 
 
 def test_expected_cost_breakdown_returns_all_named_terms():

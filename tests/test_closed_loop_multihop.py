@@ -9,8 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from physics_config import PhysicsConfig
-from closed_loop_multihop_environment import ClosedLoopMultiHopEnvironment, summarize_multihop_run
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.simulation.multihop import ClosedLoopMultiHopEnvironment, summarize_multihop_run
 
 
 def _always_purify(obs):

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from energy_model import EnergyConfig, summarize_run_energy
+from quantum_twin.evaluation.energy import EnergyConfig, summarize_run_energy
 from run_energy_sensitivity_analysis import (build_synthetic_rounds, run_sensitivity_grid,
                                                find_break_even_qpu_energy)
 

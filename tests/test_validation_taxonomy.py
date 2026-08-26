@@ -7,10 +7,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from validation_taxonomy import (
-    RealismLevel, ValidationLevel, ExperimentValidationRecord, PROJECT_VALIDATION_LEDGER,
-    BANNED_UNQUALIFIED_TERMS, audit_text_for_banned_terms,
-)
+from quantum_twin.evaluation.validation_taxonomy import RealismLevel, ValidationLevel, ExperimentValidationRecord, PROJECT_VALIDATION_LEDGER, BANNED_UNQUALIFIED_TERMS, audit_text_for_banned_terms
 
 
 def test_realism_level_has_exactly_five_levels():

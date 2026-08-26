@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from purification import bbpssw_analytical, DensityMatrixBBPSSW, compare_analytical_vs_density_matrix
+from quantum_twin.quantum.purification import bbpssw_analytical, DensityMatrixBBPSSW, compare_analytical_vs_density_matrix
 
 
 def test_bbpssw_analytical_at_f_half_gives_no_improvement():

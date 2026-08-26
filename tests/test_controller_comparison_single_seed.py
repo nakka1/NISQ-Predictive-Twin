@@ -33,7 +33,7 @@ def test_main_builds_correct_result_dict(monkeypatch):
     monkeypatch.setattr(mod, "run_one_seed", fake_run_one_seed)
     monkeypatch.setattr(mod, "load_config", fake_load_config)
 
-    result = mod.main(seed=999, config_path="config.yaml")
+    result = mod.main(seed=999, config_path="configs/config.yaml")
 
     assert result["seed"] == 999
     assert result["Blind"] == 31.5

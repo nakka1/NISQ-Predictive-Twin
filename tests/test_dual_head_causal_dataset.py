@@ -15,11 +15,11 @@ import numpy as np
 import torch
 import pytest
 
-from physics_config import PhysicsConfig
-from dataset_v3 import QuantumNetworkDatasetV3
-from models_dual_head import EdgeLSTMDualHead, DualHeadOrchestratorAdapter, train_dual_head
-from repeater import QuantumRepeaterNode
-from orchestrator import DigitalTwinOrchestrator
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+from quantum_twin.ml.dual_head import EdgeLSTMDualHead, DualHeadOrchestratorAdapter, train_dual_head
+from quantum_twin.simulation.network import QuantumRepeaterNode
+from quantum_twin.control.admission import DigitalTwinOrchestrator
 
 
 def _prepare_dual_head_data(n_steps=1200, window_size=15, test_size=0.2, seed=42):
@@ -105,7 +105,7 @@ def test_dual_head_robust_trains_without_error_on_causal_dataset():
     """Regression guard for the eighteenth addendum: the robust trainer
     variant must produce a valid, well-shaped DualHead model."""
     torch.manual_seed(4)
-    from models_dual_head import train_dual_head_robust
+    from quantum_twin.ml.dual_head import train_dual_head_robust
 
     ds, X_train, y_train, X_test, y_test, avail_train, avail_test = _prepare_dual_head_data()
     model = EdgeLSTMDualHead(input_size=ds.input_size_for("full"), hidden_size=8)
@@ -126,7 +126,7 @@ def test_dual_head_robust_uses_temporal_validation_not_full_batch():
     training completes with a val_fraction that leaves a meaningfully
     smaller effective training set (smoke-level structural check)."""
     torch.manual_seed(5)
-    from models_dual_head import train_dual_head_robust
+    from quantum_twin.ml.dual_head import train_dual_head_robust
 
     ds, X_train, y_train, X_test, y_test, avail_train, avail_test = _prepare_dual_head_data(
         n_steps=800, window_size=15, test_size=0.2, seed=1)

@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 import pytest
 
-from master_experiment_db import MasterExperimentRecord, append_records, load_master_results, query, REQUIRED_FIELDS
+from quantum_twin.evaluation.experiment_db import MasterExperimentRecord, append_records, load_master_results, query, REQUIRED_FIELDS
 
 
 def test_record_auto_generates_experiment_id_and_timestamp():

@@ -72,10 +72,10 @@ def test_risk_aware_collapses_to_blind_equivalent_yield_under_calibrated_sigma()
     Blind's yield almost exactly (both purify on every round under
     honestly-calibrated wide sigma) -- verified on a small real dataset
     slice, not just asserted from the full campaign's numbers."""
-    from physics_config import PhysicsConfig
-    from dataset_v3 import QuantumNetworkDatasetV3
-    from models import EdgeLSTM
-    from models_probabilistic import train_ensemble_probabilistic
+    from quantum_twin.core.config import PhysicsConfig
+    from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+    from quantum_twin.ml.lstm import EdgeLSTM
+    from quantum_twin.ml.probabilistic import train_ensemble_probabilistic
 
     torch.manual_seed(1)
     np.random.seed(1)

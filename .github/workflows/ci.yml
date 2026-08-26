@@ -47,6 +47,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt --break-system-packages
+      - name: Install quantum_twin package (editable, src/ layout, one-hundred-eighth addendum)
+        run: pip install -e . --break-system-packages
       - name: Run unit tests (fast, isolated)
         run: pytest -m unit -q
 
@@ -60,6 +62,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt --break-system-packages
+      - name: Install quantum_twin package (editable, src/ layout, one-hundred-eighth addendum)
+        run: pip install -e . --break-system-packages
       - name: Run physics validation + regression tests
         run: pytest -m physics -q
 
@@ -73,6 +77,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt --break-system-packages
+      - name: Install quantum_twin package (editable, src/ layout, one-hundred-eighth addendum)
+        run: pip install -e . --break-system-packages
       - name: Run integration tests (multi-component, end-to-end)
         run: pytest -m integration -q
 
@@ -86,6 +92,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt --break-system-packages
+      - name: Install quantum_twin package (editable, src/ layout, one-hundred-eighth addendum)
+        run: pip install -e . --break-system-packages
       - name: Run statistical methodology tests (hypothesis/equivalence testing, coverage/calibration)
         run: pytest -m statistical -q
 
@@ -100,9 +108,13 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt --break-system-packages
+      - name: Install quantum_twin package (editable, src/ layout, one-hundred-eighth addendum)
+        run: pip install -e . --break-system-packages
       - name: Small Edge AI benchmark smoke test (not the full 500-rep suite)
         run: |
           python -c "
+          import sys
+          sys.path.insert(0, 'experiments')  # one-hundred-ninth addendum: run_*.py scripts moved here
           from run_edge_ai_benchmark import benchmark_inference_latency, FlattenMLP
           import torch
           model = FlattenMLP(input_size=16, window_size=20)

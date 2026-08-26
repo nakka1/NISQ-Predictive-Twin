@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-twin"
+version = "5.0.0"
+description = "Causal quantum repeater digital twin -- physics-grounded WDM-to-quantum-fidelity simulation, predictive admission control, and full statistical validation."
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

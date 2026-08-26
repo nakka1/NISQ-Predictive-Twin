@@ -11,9 +11,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 import pytest
 
-from physics_config import PhysicsConfig
-from dataset_v3 import QuantumNetworkDatasetV3
-from telemetry_source import SyntheticTelemetrySource, CSVTelemetrySource, TelemetrySource
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+from quantum_twin.optical.sources import SyntheticTelemetrySource, CSVTelemetrySource, TelemetrySource
 
 
 def test_telemetry_source_is_abstract():
@@ -95,7 +95,7 @@ def test_csv_source_column_mapping_and_causal_derivation(tmp_path):
 def test_csv_source_output_feeds_edge_lstm_unmodified(tmp_path):
     """End-to-end: the ingested-CSV pathway must be usable by the
     UNMODIFIED EdgeLSTM, per the roadmap's 'sem alterar o EdgeLSTM' requirement."""
-    from models import EdgeLSTM
+    from quantum_twin.ml.lstm import EdgeLSTM
 
     ds = QuantumNetworkDatasetV3(n_steps=100, config=PhysicsConfig(SEED=3))
     df = ds.generate_dataset()

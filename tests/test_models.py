@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 import pytest
-from models import EdgeLSTM, CS_MSELoss, train_edge_lstm
+from quantum_twin.ml.lstm import EdgeLSTM, CS_MSELoss, train_edge_lstm
 
 
 def test_edge_lstm_output_shape():

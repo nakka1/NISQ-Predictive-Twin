@@ -26,6 +26,16 @@ Usage:
 """
 
 import os
+import sys
+
+# One-hundred-ninth addendum (TCC item 6, "reestruturação completa" second
+# half): the 64 run_*.py experiment scripts moved from the project root
+# into experiments/. Many test files (26, per this addendum's own audit)
+# import these scripts directly (e.g. `from run_domain_shift_experiment
+# import build_windows`) -- this adds experiments/ to sys.path so those
+# imports continue to resolve exactly as they did when the scripts lived
+# in the project root, with zero test-file content changes required.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
 
 # Direct quantum-physics validation/regression (channel, memory,
 # purification, swapping, environment, multi-hop, causal interventions).

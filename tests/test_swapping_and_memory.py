@@ -10,9 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from entanglement_swapping import WernerStateSwapping, werner_state
-from quantum_memory import QuantumMemory, MultiMemoryBank
-from physics_config import PhysicsConfig
+from quantum_twin.quantum.swapping import WernerStateSwapping, werner_state
+from quantum_twin.quantum.memory import QuantumMemory, MultiMemoryBank
+from quantum_twin.core.config import PhysicsConfig
 
 
 def test_werner_state_fidelity_matches_input():
@@ -88,7 +88,7 @@ def test_memory_uses_full_density_matrix_not_scalar_multiplication():
     multiplication approximation (stored_fidelity * fresh_pair_decay),
     confirming QuantumMemory is no longer using that shortcut.
     """
-    from entanglement_swapping import werner_state, _IDEAL_BELL
+    from quantum_twin.quantum.swapping import werner_state, _IDEAL_BELL
     from qiskit.quantum_info import state_fidelity
 
     cfg = PhysicsConfig(T1=50e-6, T2=30e-6, DEPOLARIZATION_P=0.01, SEED=1)

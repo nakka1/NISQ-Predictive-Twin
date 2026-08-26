@@ -19,12 +19,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest
 
-from physics_config import PhysicsConfig
-from quantum_channel_v3 import QuantumChannel
-from quantum_memory import QuantumMemory
-from purification import bbpssw_analytical, DensityMatrixBBPSSW
-from entanglement_swapping import WernerStateSwapping
-from causal_chain import CausalSwappingChain
+from quantum_twin.core.config import PhysicsConfig
+from quantum_twin.quantum.channel import QuantumChannel
+from quantum_twin.quantum.memory import QuantumMemory
+from quantum_twin.quantum.purification import bbpssw_analytical, DensityMatrixBBPSSW
+from quantum_twin.quantum.swapping import WernerStateSwapping
+from quantum_twin.simulation.causal_chain import CausalSwappingChain
 
 
 # ----------------------------------------------------------------------
@@ -161,8 +161,8 @@ def test_ou_theta_default_config_produces_byte_identical_dataset():
     the real dataset_hash recorded in this project's own SeedRegistry
     for seed=42 during the seventy-third addendum's campaign, computed
     BEFORE this addendum's change existed."""
-    from physics_config import PhysicsConfig
-    from dataset_v3 import QuantumNetworkDatasetV3
+    from quantum_twin.core.config import PhysicsConfig
+    from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
     import pandas as pd
 
     cfg = PhysicsConfig(SEED=42)
@@ -180,8 +180,8 @@ def test_ou_sampling_interval_steps_one_matches_unparameterized_walk():
     one fresh random increment per simulation step (the ORIGINAL,
     unparameterized method's behavior) -- not an extra or missing draw
     that would silently shift the shared RNG's state."""
-    from dataset_v3 import QuantumNetworkDatasetV3
-    from physics_config import PhysicsConfig
+    from quantum_twin.optical.wdm import QuantumNetworkDatasetV3
+    from quantum_twin.core.config import PhysicsConfig
     import numpy as np
 
     cfg = PhysicsConfig(SEED=1)

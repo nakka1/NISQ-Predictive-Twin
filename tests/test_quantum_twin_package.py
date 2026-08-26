@@ -2,10 +2,11 @@
 tests/test_quantum_twin_package.py
 
 Regression guard for the master audit Section 27 package reorganization:
-`quantum_twin.*` (a re-export compatibility layer over the existing flat
-modules, see quantum_twin/__init__.py's docstring for the design
-rationale) must import cleanly and resolve to WORKING, FUNCTIONAL objects
--- not just importable names -- for every subpackage.
+`quantum_twin.*` (the project's sole implementation location for every
+production module, following the elimination of the root-level
+backward-compatibility shims -- see docs/history.md for that migration's
+full history) must import cleanly and resolve to WORKING, FUNCTIONAL
+objects -- not just importable names -- for every subpackage.
 """
 import sys
 import os
@@ -19,12 +20,6 @@ def test_root_package_exposes_all_seven_subpackages():
     assert set(qt.__all__) == {"core", "optical", "quantum", "ml", "control", "simulation", "evaluation"}
     for name in qt.__all__:
         assert hasattr(qt, name)
-
-
-def test_core_subpackage_resolves_to_same_classes_as_flat_modules():
-    from quantum_twin.core import PhysicsConfig
-    from physics_config import PhysicsConfig as FlatPhysicsConfig
-    assert PhysicsConfig is FlatPhysicsConfig  # same class object, not a copy
 
 
 def test_optical_subpackage_dataset_is_functional():
